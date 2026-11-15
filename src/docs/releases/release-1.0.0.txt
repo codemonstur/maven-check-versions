@@ -1,0 +1,18 @@
+1.0.0
+
+Initial release.
+
+- Maven plugin `maven-check-versions` with the `check` goal, bound to the `validate` phase.
+- Bob the build tool plugin with the `check-versions` command, replacing the built-in command of the same name.
+- Detects dependencies for which a newer version is published, with maven version ordering.
+- Ignores snapshots and prereleases by default; both can be enabled.
+- Supports code dependencies and optionally plugin dependencies, with a scope selection for compile, runtime,
+  provided, test and system dependencies.
+- Exclusion and ignored patterns with wildcards and maven version ranges, configurable in the pom, in a file and
+  on the command line.
+- Warns about patterns that did not match anything.
+- Multi-module projects are checked once, on the last project, with the dependencies of all modules aggregated.
+- Reactor modules are skipped because their version comes from the reactor.
+- A dependency whose available versions cannot be determined is reported with a warning and skipped.
+- Full build harness: Makefile, Maven wrapper configuration, git pre-commit hook, daily build and validate
+  workflows, license and vulnerability profiles, code quality profile and mutation testing profile.
